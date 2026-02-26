@@ -1,0 +1,21 @@
+# makepx
+
+> Quick reference for social media image sizes across all major platforms, plus open-source tools to generate them.
+
+Built by [@meimakes](https://x.com/meimakes)
+
+## What This Is
+
+A single-page reference for every social media image dimension (X/Twitter, Instagram, LinkedIn, YouTube, Discord, Open Graph). Updated for 2026. Includes pixel sizes, aspect ratios, and usage notes.
+
+## Tools
+
+### codesnap
+Generate code screenshots locally. Single Node.js file, Catppuccin themes, platform-optimized presets (x, x-tall, ig, og, auto).
+- [GitHub: meimakes/codesnap](https://github.com/meimakes/codesnap)
+
+## Related
+
+- [The Undercurrent](https://theundercurrent.dev) — Newsletter on dev tools and workflows
+- [Raising Pixels](https://raisingpixels.dev) — Newsletter on raising tech-native kids
+- [meimakes.com](https://meimakes.com) — Author's hub

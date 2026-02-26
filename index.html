@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>makepx — Social Media Image Sizes (2026) + Code Screenshot Generator</title>
+<meta name="description" content="Every social media image size in one place. X/Twitter, Instagram, LinkedIn, YouTube, Discord, Open Graph. Plus codesnap: generate code screenshots locally.">
+<meta property="og:title" content="makepx — Social Media Image Sizes 2026">
+<meta property="og:description" content="Every platform's image sizes. One page. Always updated. Plus tools to generate them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makepx.com">
+<link rel="canonical" href="https://makepx.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fff;
+    --fg: #0f0f0f;
+    --muted: #717171;
+    --border: #e5e5e5;
+    --card-bg: #fafafa;
+    --accent: #FF4858;
+    --dim-bg: #f5f5f5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a;
+      --fg: #e5e5e5;
+      --muted: #888;
+      --border: #222;
+      --card-bg: #141414;
+      --dim-bg: #1a1a1a;
+    }
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .updated {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Size rows */
+  .size-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 130px 60px;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 550px) {
+    .size-row {
+      grid-template-columns: 50px 1fr auto;
+      gap: 0.5rem;
+    }
+    .size-row .ratio {
+      display: none;
+    }
+    .size-row .dims-ratio-mobile {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.1rem;
+    }
+  }
+
+  .size-row .mini-preview {
+    width: 50px;
+    height: 35px;
+    background: var(--dim-bg);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .size-row .mini-box {
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .size-row .name {
+    font-weight: 500;
+  }
+
+  .size-row .name small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .size-row .dims {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-align: right;
+  }
+
+  .size-row .dims-ratio-mobile {
+    display: none;
+  }
+
+  .size-row .ratio {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* Tool callout */
+  .tool-callout {
+    margin-top: 4rem;
+    padding: 2rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-bg);
+  }
+
+  .tool-callout h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    border: none;
+    padding: 0;
+  }
+
+  .tool-callout > p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .code-block {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 6px;
+    padding: 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .code-block .dim { color: #6c7086; }
+  .code-block .str { color: #a6e3a1; }
+  .code-block .key { color: #cba6f7; }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .preset-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    background: var(--dim-bg);
+    color: var(--muted);
+  }
+
+  .preset-tag strong { color: var(--fg); }
+
+  .btn {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    background: var(--accent);
+    color: #fff;
+    transition: opacity 0.15s;
+  }
+
+  .btn:hover { opacity: 0.85; }
+
+  /* Footer */
+  footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  footer p {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>make<span>px</span></h1>
+  <p class="subtitle">Every social media image size. One page. Plus tools to generate them.</p>
+  <p class="updated">Updated February 2026</p>
+
+  <!-- X / Twitter -->
+  <div class="section">
+    <h2>𝕏 / Twitter</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:38px;height:21px;"></div></div>
+      <div class="name">In-Feed Image<small>Single image posts, most common</small></div>
+      <div class="dims">1200 × 675<span class="dims-ratio-mobile">16:9</span></div>
+      <div class="ratio">16:9</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:28px;height:28px;"></div></div>
+      <div class="name">Square Post<small>Longer code, screenshots</small></div>
+      <div class="dims">1080 × 1080<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:38px;height:20px;"></div></div>
+      <div class="name">Summary Card (Large)<small>twitter:card = summary_large_image</small></div>
+      <div class="dims">1200 × 628<span class="dims-ratio-mobile">1.91:1</span></div>
+      <div class="ratio">1.91:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:18px;height:18px;"></div></div>
+      <div class="name">Summary Card (Small)<small>twitter:card = summary</small></div>
+      <div class="dims">120 × 120<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:42px;height:14px;"></div></div>
+      <div class="name">Profile Banner<small>Cropped on mobile edges</small></div>
+      <div class="dims">1500 × 500<span class="dims-ratio-mobile">3:1</span></div>
+      <div class="ratio">3:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:22px;height:22px;border-radius:50%;"></div></div>
+      <div class="name">Profile Picture<small>Displayed as circle</small></div>
+      <div class="dims">400 × 400<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+  </div>
+
+  <!-- Instagram -->
+  <div class="section">
+    <h2>📷 Instagram</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:28px;height:28px;"></div></div>
+      <div class="name">Feed Post<small>Classic grid format</small></div>
+      <div class="dims">1080 × 1080<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:24px;height:30px;"></div></div>
+      <div class="name">Portrait Post<small>More screen real estate, best engagement</small></div>
+      <div class="dims">1080 × 1350<span class="dims-ratio-mobile">4:5</span></div>
+      <div class="ratio">4:5</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:38px;height:20px;"></div></div>
+      <div class="name">Landscape Post<small>Smallest in feed</small></div>
+      <div class="dims">1080 × 566<span class="dims-ratio-mobile">1.91:1</span></div>
+      <div class="ratio">1.91:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:18px;height:32px;"></div></div>
+      <div class="name">Story / Reel<small>Full screen, design within safe zone</small></div>
+      <div class="dims">1080 × 1920<span class="dims-ratio-mobile">9:16</span></div>
+      <div class="ratio">9:16</div>
+    </div>
+  </div>
+
+  <!-- LinkedIn -->
+  <div class="section">
+    <h2>💼 LinkedIn</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:38px;height:20px;"></div></div>
+      <div class="name">Shared Link<small>Same as OG standard</small></div>
+      <div class="dims">1200 × 628<span class="dims-ratio-mobile">1.91:1</span></div>
+      <div class="ratio">1.91:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:28px;height:28px;"></div></div>
+      <div class="name">Feed Image<small>Uploaded square works best</small></div>
+      <div class="dims">1080 × 1080<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:44px;height:11px;"></div></div>
+      <div class="name">Profile Banner<small>Heavy mobile cropping</small></div>
+      <div class="dims">1584 × 396<span class="dims-ratio-mobile">4:1</span></div>
+      <div class="ratio">4:1</div>
+    </div>
+  </div>
+
+  <!-- YouTube -->
+  <div class="section">
+    <h2>▶️ YouTube</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:36px;height:20px;"></div></div>
+      <div class="name">Thumbnail<small>The most important image on YouTube</small></div>
+      <div class="dims">1280 × 720<span class="dims-ratio-mobile">16:9</span></div>
+      <div class="ratio">16:9</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:40px;height:22px;"></div></div>
+      <div class="name">Channel Banner<small>Safe area: 1546×423 center</small></div>
+      <div class="dims">2560 × 1440<span class="dims-ratio-mobile">16:9</span></div>
+      <div class="ratio">16:9</div>
+    </div>
+  </div>
+
+  <!-- Discord -->
+  <div class="section">
+    <h2>💬 Discord</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:22px;height:22px;border-radius:50%;"></div></div>
+      <div class="name">Server Icon<small>Circle crop in sidebar</small></div>
+      <div class="dims">512 × 512<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:36px;height:20px;"></div></div>
+      <div class="name">Server Banner<small>Boost level 1+ required</small></div>
+      <div class="dims">960 × 540<span class="dims-ratio-mobile">16:9</span></div>
+      <div class="ratio">16:9</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:36px;height:20px;"></div></div>
+      <div class="name">Embed Image<small>OG images in link embeds</small></div>
+      <div class="dims">1200 × 675<span class="dims-ratio-mobile">16:9</span></div>
+      <div class="ratio">16:9</div>
+    </div>
+  </div>
+
+  <!-- Open Graph -->
+  <div class="section">
+    <h2>🔗 Open Graph / Meta Tags</h2>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:38px;height:20px;"></div></div>
+      <div class="name">og:image (Standard)<small>Universal. Facebook, LinkedIn, Slack, Discord, iMessage.</small></div>
+      <div class="dims">1200 × 630<span class="dims-ratio-mobile">1.91:1</span></div>
+      <div class="ratio">1.91:1</div>
+    </div>
+    <div class="size-row">
+      <div class="mini-preview"><div class="mini-box" style="width:28px;height:28px;"></div></div>
+      <div class="name">og:image (Square)<small>Fallback crop on 1.91:1 surfaces</small></div>
+      <div class="dims">1200 × 1200<span class="dims-ratio-mobile">1:1</span></div>
+      <div class="ratio">1:1</div>
+    </div>
+  </div>
+
+  <!-- codesnap -->
+  <div class="tool-callout">
+    <h2>📸 codesnap</h2>
+    <p>Generate code screenshots to any of these sizes. One Node.js file. Runs locally — your code never leaves your machine.</p>
+
+    <img src="codesnap-example.png" alt="codesnap output example — code screenshot at 1200×675 (X preset)" style="width:100%;border-radius:8px;margin-bottom:1.5rem;">
+
+    <div class="presets">
+      <span class="preset-tag"><strong>x</strong> 1200×675</span>
+      <span class="preset-tag"><strong>x-tall</strong> 1080×1080</span>
+      <span class="preset-tag"><strong>ig</strong> 1080×1080</span>
+      <span class="preset-tag"><strong>og</strong> 1200×630</span>
+      <span class="preset-tag"><strong>auto</strong> fits code</span>
+    </div>
+
+    <a href="https://github.com/meimakes/codesnap" class="btn">codesnap on GitHub →</a>
+  </div>
+
+  <footer>
+    <a href="https://meimakes.com">@meimakes</a>
+    <p>Also: <a href="https://theundercurrent.dev">The Undercurrent</a> · <a href="https://raisingpixels.dev">Raising Pixels</a></p>
+  </footer>
+
+</div>
+
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-vkT-mE7KvnPcXlh6uLTk8.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</body>
+</html>
