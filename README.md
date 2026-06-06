@@ -6,7 +6,7 @@ Social media image size reference + code screenshot tools.
 
 ## What
 
-Quick reference for image dimensions across X, Instagram, LinkedIn, YouTube, Discord, and Open Graph. Plus [codesnap](https://github.com/meimakes/codesnap) for generating code screenshots to those exact sizes.
+Quick reference for image dimensions across X, Instagram, LinkedIn, YouTube, Discord, and Open Graph. Plus [codesnap](https://github.com/madebydia/codesnap) for generating code screenshots to those exact sizes.
 
 ## Deploy
 
@@ -16,4 +16,4 @@ Static site on GitHub Pages with custom domain.
 
 MIT
 
-Built by [@meimakes](https://x.com/meimakes)
+Built by [@madebydia](https://x.com/madebydia)
