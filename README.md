@@ -1,8 +1,8 @@
-# makepx.com
+# makepx
 
 Social media image size reference + code screenshot tools.
 
-**Live:** [makepx.com](https://makepx.com)
+**Live:** [madebydia.com/makepx](https://madebydia.com/makepx/)
 
 ## What
 
