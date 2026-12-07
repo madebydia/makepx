@@ -25,7 +25,11 @@ Static single-page site on GitHub Pages at [madebydia.com/makepx](https://madeby
   domain anywhere).
 - If you touch the reference table, spot-check the actual image dimensions —
   an alt text once claimed 1200x675 for a 1200x630 PNG.
-- No analytics/trackers. Single page, so no robots/sitemap.
+- Analytics: Plausible (privacy-friendly) is installed in `index.html`.
+  Single page, so no robots/sitemap.
+- Known stale setting: the repo's homepage field still points at
+  `http://makepx.com/` — the dead old domain. Don't follow that link; fix is
+  an owner settings change.
 
 ## License
 
