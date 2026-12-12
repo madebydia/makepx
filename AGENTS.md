@@ -30,9 +30,8 @@ build step, no dependencies.
 - Dimension claims in the table must match reality — spot-check real PNG
   dimensions before committing size claims (a 1200x675-vs-630 mismatch
   happened before).
-- Analytics: Plausible (privacy-friendly, `plausible.io` script around
-  line 447 of `index.html`) is installed. No robots/sitemap needed (single
-  page).
+- Analytics: none (Plausible was removed 2026-12: the Plausible site ID
+  was dead and the script 404'd). No robots/sitemap needed (single page).
 - The repo's homepage field still points at `http://makepx.com/` — the dead
   old domain the docs say never to reference. Stale and worth ignoring
   (changing it is an owner settings change).
