@@ -10,7 +10,7 @@ Quick reference for image dimensions across X, Instagram, LinkedIn, YouTube, Dis
 
 ## Deploy
 
-Static single-page site on GitHub Pages at [madebydia.com/makepx](https://madebydia.com/makepx/) — branch-based Pages from `main`, no workflow file. There is **no CNAME and must not be one**: the site previously lived at the now-unregistered domain `makepx.com`; the CNAME was removed 2026-11-28 so Pages serves the repo path. Do not restore a CNAME or old-domain canonical/og URLs.
+Static single-page site on GitHub Pages at [madebydia.com/makepx](https://madebydia.com/makepx/) — branch-based Pages from `main` (deploys need no workflow; a scheduled weekly link check runs in `.github/workflows/weekly-check.yml`, Fridays 22:41 UTC, against `https://madebydia.com/makepx/`). There is **no CNAME and must not be one**: the site previously lived at the now-unregistered domain `makepx.com`; the CNAME was removed 2026-11-28 so Pages serves the repo path. Do not restore a CNAME or old-domain canonical/og URLs.
 
 ## Files
 
@@ -25,8 +25,10 @@ Static single-page site on GitHub Pages at [madebydia.com/makepx](https://madeby
   domain anywhere).
 - If you touch the reference table, spot-check the actual image dimensions —
   an alt text once claimed 1200x675 for a 1200x630 PNG.
-- Analytics: none (Plausible removed 2026-12: dead site ID, script 404'd).
-  Single page, so no robots/sitemap.
+- Analytics: none. Plausible was removed 2026-12-12 (PR #5): the site ID itself
+  was dead (its dashboard 404'd), so the script pinged nothing. Do not re-add
+  analytics unless a fresh Plausible site is created first.
+- Single page, so no robots/sitemap.
 - Known stale setting: the repo's homepage field still points at
   `http://makepx.com/` — the dead old domain. Don't follow that link; fix is
   an owner settings change.

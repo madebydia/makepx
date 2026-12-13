@@ -17,7 +17,9 @@ build step, no dependencies.
 
 ## Deploy and history
 
-- Branch-based GitHub Pages from `main`, no workflow file, no CNAME.
+- Branch-based GitHub Pages from `main`, no deploy workflow, no CNAME. A
+  scheduled weekly link check runs in `.github/workflows/weekly-check.yml`
+  (Fridays 22:41 UTC) against `https://madebydia.com/makepx/`.
 - **Domain history (gotcha):** the repo was formerly `makepx.com` and served
   at that own domain, which is now completely unregistered. The CNAME was
   removed 2026-11-28; canonical/og:url are `https://madebydia.com/makepx/`.
@@ -30,8 +32,9 @@ build step, no dependencies.
 - Dimension claims in the table must match reality — spot-check real PNG
   dimensions before committing size claims (a 1200x675-vs-630 mismatch
   happened before).
-- Analytics: none (Plausible was removed 2026-12: the Plausible site ID
-  was dead and the script 404'd). No robots/sitemap needed (single page).
+- Analytics: none. Plausible was removed 2026-12-12 (PR #5) because the site
+  ID itself was dead (its dashboard 404'd). Do not re-add analytics unless a
+  fresh Plausible site is created first. No robots/sitemap needed (single page).
 - The repo's homepage field still points at `http://makepx.com/` — the dead
   old domain the docs say never to reference. Stale and worth ignoring
   (changing it is an owner settings change).
